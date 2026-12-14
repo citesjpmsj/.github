@@ -1,0 +1,75 @@
+# Um único fluxo cobre mudanças e manutenção; critérios verificáveis reduzem dúvidas e retrabalho.
+name: "🧩 Funcionalidade ou tarefa técnica"
+description: "Proponha uma melhoria, refatoração ou atividade técnica executável."
+title: "[Engenharia]: "
+labels:
+  - task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacidade:** não inclua nomes, e-mails, documentos, identificadores ou quaisquer dados pessoais. Use apenas exemplos fictícios e informações quantitativas.
+  - type: dropdown
+    id: work_kind
+    attributes:
+      label: Tipo de trabalho
+      options:
+        - Nova funcionalidade
+        - Refatoração
+        - Correção técnica ou manutenção
+        - Documentação ou infraestrutura
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: Qual resultado deve ser alcançado e qual necessidade ele atende?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto
+      description: Inclua motivação, comportamento atual e referências relevantes (issue, decisão ou documentação).
+    validations:
+      required: true
+  - type: textarea
+    id: technical_scope
+    attributes:
+      label: Escopo técnico
+      description: Descreva as mudanças esperadas e o que explicitamente fica fora do escopo.
+      placeholder: |
+        Inclui:
+        - ...
+
+        Não inclui:
+        - ...
+    validations:
+      required: true
+  - type: input
+    id: target_files
+    attributes:
+      label: Arquivos ou módulos relacionados
+      description: Informe caminhos relativos, símbolos ou módulos conhecidos; pode deixar em branco se ainda não souber.
+      placeholder: "Ex.: src/reports/reportService.ts, ReportService"
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Critérios de aceite (Definition of Done)
+      description: Liste resultados objetivos que possam ser verificados por revisão, teste ou execução.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: input
+    id: validation_command
+    attributes:
+      label: Comando de validação
+      description: Teste, lint ou build recomendado, se conhecido.
+      placeholder: "Ex.: npm test -- --runInBand"
+    validations:
+      required: false

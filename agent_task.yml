@@ -1,0 +1,71 @@
+# Contrato explícito de execução e validação permite delegação autônoma com menos ambiguidade.
+name: "🤖 Tarefa para agente"
+description: "Defina objetivo, arquivos, restrições e validação para execução por um agente de código."
+title: "[Agente]: "
+labels:
+  - task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Privacidade:** não inclua nomes, e-mails, documentos, identificadores ou quaisquer dados pessoais. Use apenas exemplos fictícios.
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+      description: Declare o resultado esperado em termos concretos.
+    validations:
+      required: true
+  - type: textarea
+    id: relevant_context
+    attributes:
+      label: Contexto e referências
+      description: Inclua o comportamento atual, motivação e links ou decisões necessárias para executar a tarefa.
+    validations:
+      required: false
+  - type: textarea
+    id: target_files
+    attributes:
+      label: Arquivos-alvo
+      description: Liste caminhos relativos e, se possível, símbolos. Se forem desconhecidos, indique onde o agente deve começar a investigação.
+      placeholder: |
+        - src/...
+        - Investigar: ...
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Restrições e regras
+      description: Registre limites de escopo, compatibilidade, dependências ou decisões que o agente não deve alterar. Escreva "Nenhuma além das convenções do repositório" se aplicável.
+    validations:
+      required: true
+  - type: checkboxes
+    id: execution_guardrails
+    attributes:
+      label: Salvaguardas de execução
+      description: Marque as restrições adicionais aplicáveis a esta tarefa.
+      options:
+        - label: Não adicionar dependências sem justificativa explícita na issue.
+        - label: Não alterar APIs ou contratos públicos fora do escopo descrito.
+        - label: Não modificar arquivos não relacionados à tarefa.
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Critérios de aceite
+      description: Liste resultados objetivos que permitam confirmar a conclusão.
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: input
+    id: validation_command
+    attributes:
+      label: Comando de validação
+      description: Informe o comando exato de teste, lint ou build a executar.
+      placeholder: "Ex.: npm test -- --runInBand"
+    validations:
+      required: true

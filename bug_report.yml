@@ -1,0 +1,90 @@
+# Relato curto, com passos, impacto e pistas técnicas úteis para reprodução humana ou por agente.
+name: "🐛 Relatar um problema"
+description: "Reporte um comportamento inesperado com contexto técnico suficiente para reproduzi-lo."
+title: "[Bug]: "
+labels:
+  - bug
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o Gestão de Turmas da Educação Infantil.
+
+        **Privacidade:** não inclua nomes, e-mails, documentos, identificadores ou quaisquer dados pessoais de estudantes. Use apenas dados fictícios e quantitativos.
+  - type: textarea
+    id: problem_summary
+    attributes:
+      label: Descrição do problema
+      description: Resuma o que falhou e quem ou o que foi afetado.
+      placeholder: Descreva o comportamento inesperado.
+    validations:
+      required: true
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Como reproduzir
+      description: Informe os passos mínimos; se não conseguir reproduzir novamente, diga isso e inclua o que observou.
+      placeholder: |
+        1. Acesse...
+        2. Selecione...
+        3. Observe...
+    validations:
+      required: true
+  - type: textarea
+    id: observed_behavior
+    attributes:
+      label: Comportamento observado
+      description: O que aconteceu de fato? Inclua o impacto e a frequência, se conhecidos.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Comportamento esperado
+      description: O que deveria acontecer? Opcional se não for claro neste momento.
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área afetada
+      options:
+        - Autenticação e acesso
+        - Escolas e permissões
+        - Turmas, séries e turnos
+        - Vagas e lotação
+        - População e movimentação mensal
+        - Relatórios
+        - Interface
+        - Outra / Não sei
+    validations:
+      required: true
+  - type: input
+    id: suspected_files
+    attributes:
+      label: Arquivos ou módulos suspeitos
+      description: Caminhos relativos ao repositório, símbolos ou módulos que possam estar relacionados; use "não sei" se necessário.
+      placeholder: "Ex.: src/auth/session.ts, SessionService"
+    validations:
+      required: false
+  - type: input
+    id: relevant_environment
+    attributes:
+      label: Versão ou ambiente relevante
+      description: Informe versão, commit, ambiente ou navegador apenas se ajudar a localizar o problema.
+      placeholder: "Ex.: versão 2.4.1, staging, commit abc123"
+    validations:
+      required: false
+  - type: textarea
+    id: logs_and_stacktrace
+    attributes:
+      label: Logs, erro ou stack trace
+      description: Cole evidências relevantes. Remova tokens, segredos e dados pessoais; prefira os campos estruturados abaixo.
+      placeholder: |
+        error_type:
+        message:
+        stacktrace:
+        request_or_correlation_id:
+    validations:
+      required: false
